@@ -3,7 +3,7 @@ window.COREX_RELEASES = {
   "schemaVersion": 2,
   "provider": "github",
   "repository": "IceWolf23X/CoreChatX-website",
-  "generatedAt": "2026-11-12T11:07:09.172Z",
+  "generatedAt": "2026-12-22T10:11:28.826Z",
   "releases": [
     {
       "tag_name": "v2026.3.4",
@@ -290,7 +290,7 @@ window.COREX_RELEASES = {
           "size": 21522039,
           "digest": "sha256:8697ea58c505a1a2f9627650bc956b582f3d7943e22eb2475396c2a0d3175b2e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.2/CoreChatX-Paper-2026.2.2.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.2.jar",
@@ -298,7 +298,7 @@ window.COREX_RELEASES = {
           "size": 21034291,
           "digest": "sha256:c9426c063f318112c6b5e30de5085289ee3e7acbad8d79b7453cd3042ccbe8fb",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.2/CoreChatX-Velocity-2026.2.2.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -317,7 +317,7 @@ window.COREX_RELEASES = {
           "size": 21106076,
           "digest": "sha256:6c4316825a8657a3a752f1d1a980f8de6a19cc4eb5e64adaa845c97812e4a8a0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.7/CoreChatX-Paper-2026.2.1.7.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.7.jar",
@@ -325,7 +325,7 @@ window.COREX_RELEASES = {
           "size": 20986458,
           "digest": "sha256:fc92bdf0949e7f1ae302efc3155b22f5a32faba9b67ab78c9f28ae82f498030e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.7/CoreChatX-Velocity-2026.2.1.7.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -344,7 +344,7 @@ window.COREX_RELEASES = {
           "size": 21097106,
           "digest": "sha256:4a4780f1cbcdd4a1d660b5742f97ff46723151f4a5b47aea33d28fdcc68ec1d9",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.6/CoreChatX-Paper-2026.2.1.6.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.6.jar",
@@ -352,7 +352,7 @@ window.COREX_RELEASES = {
           "size": 20984356,
           "digest": "sha256:c946dc8ab5c2355b53fc809a7fbe3c2a62fe385f1e6beea1566bd6bedcc7d36d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.6/CoreChatX-Velocity-2026.2.1.6.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -371,7 +371,7 @@ window.COREX_RELEASES = {
           "size": 21096646,
           "digest": "sha256:94fefd07b6b1ef49a9b7c816777676acb42db90a30758c54fbc633cc971c5fad",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.5/CoreChatX-Paper-2026.2.1.5.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.5.jar",
@@ -379,7 +379,7 @@ window.COREX_RELEASES = {
           "size": 20984124,
           "digest": "sha256:7042f1791d35ccefdc5a467fca86f12c9db21a4f0e854686b3816824a8f060da",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1.5/CoreChatX-Velocity-2026.2.1.5.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -398,7 +398,7 @@ window.COREX_RELEASES = {
           "size": 21084699,
           "digest": "sha256:eaa780232c6f1dc368ba390b35722a2485d21cb6167423def0c9a58a1a759556",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1/CoreChatX-Paper-2026.2.1.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.1.jar",
@@ -406,7 +406,7 @@ window.COREX_RELEASES = {
           "size": 20951625,
           "digest": "sha256:eb985241ba1fb17a7b1ab12f8683a9fd3eb21b24811f821efd3e72c032d8f366",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.1/CoreChatX-Velocity-2026.2.1.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -425,7 +425,7 @@ window.COREX_RELEASES = {
           "size": 21057209,
           "digest": "sha256:eb3f6a5d155907ab470aee3e3436a3e6ae3ffe84505c0ec754a5a429c0f9830d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0.2/CoreChatX-Paper-2026.2.0.2.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "CoreChatX-Velocity-2026.2.0.2.jar",
@@ -433,7 +433,7 @@ window.COREX_RELEASES = {
           "size": 20929638,
           "digest": "sha256:877b6f9eb99da8fbf36495f9c3cba63209a57b68440ae613dd572eab63baea33",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0.2/CoreChatX-Velocity-2026.2.0.2.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -452,7 +452,7 @@ window.COREX_RELEASES = {
           "size": 21056035,
           "digest": "sha256:55d3c65072be4cbc7aff27e374c06584e60999418e66caf691be2846b75a71a3",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0/CoreChatX-Paper-2026.2.0.jar",
-          "download_count": 4
+          "download_count": 7
         },
         {
           "name": "CoreChatX-Velocity-2026.2.0.jar",
@@ -460,7 +460,7 @@ window.COREX_RELEASES = {
           "size": 20928611,
           "digest": "sha256:85431d63840888951acd8ec925f867a86ae0fd42b059ae2984a2dc938b94769e",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.2.0/CoreChatX-Velocity-2026.2.0.jar",
-          "download_count": 4
+          "download_count": 7
         }
       ]
     },
@@ -479,7 +479,7 @@ window.COREX_RELEASES = {
           "size": 20982520,
           "digest": "sha256:b9fd7bd48869b4d3cb01024cf55ad48ea0f1487af6cbb21f5751681d9433ddf0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8.1/corechatx-paper-2026.1.8.1.jar",
-          "download_count": 4
+          "download_count": 7
         },
         {
           "name": "corechatx-velocity-2026.1.8.1.jar",
@@ -487,7 +487,7 @@ window.COREX_RELEASES = {
           "size": 668222,
           "digest": "sha256:20902aabfc1444679c6f428a9707d1f710d3005b2be2bd464c868cfae9497a56",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8.1/corechatx-velocity-2026.1.8.1.jar",
-          "download_count": 4
+          "download_count": 7
         }
       ]
     },
@@ -506,7 +506,7 @@ window.COREX_RELEASES = {
           "size": 20977196,
           "digest": "sha256:37e83701205fb1df22faca75d9ab1423548e7878022b7d0c74481059261ed019",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8/corechatx-paper-2026.1.8.jar",
-          "download_count": 4
+          "download_count": 7
         },
         {
           "name": "corechatx-velocity-2026.1.8.jar",
@@ -514,7 +514,7 @@ window.COREX_RELEASES = {
           "size": 668210,
           "digest": "sha256:494cca7e7391e229beb4769e4219217572b09f8f2f1d815d6285ceddc9d545ad",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.8/corechatx-velocity-2026.1.8.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -533,7 +533,7 @@ window.COREX_RELEASES = {
           "size": 20957600,
           "digest": "sha256:1fd96212d844e42fcffc55de57d5152167b73618b301872e57db05279f0b9f7d",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7.1/corechatx-paper-2026.1.7.1.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "corechatx-velocity-2026.1.7.1.jar",
@@ -541,7 +541,7 @@ window.COREX_RELEASES = {
           "size": 659128,
           "digest": "sha256:f66a67922ba04b49c77aec1079d5de0fe7b33a104749f9c1ea5b4281a50e13c5",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7.1/corechatx-velocity-2026.1.7.1.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -560,7 +560,7 @@ window.COREX_RELEASES = {
           "size": 20913336,
           "digest": "sha256:9158db70332d8703d6921ae9dc7e679bdd5ed9e81b527ae19a605cc232facbc0",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7/corechatx-paper-2026.1.7.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "corechatx-velocity-2026.1.7.jar",
@@ -568,7 +568,7 @@ window.COREX_RELEASES = {
           "size": 654992,
           "digest": "sha256:c4e557a59e388ee5fcdd98a7794e231d9e198bbbbe720f535ef6b3579b9d61c1",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.7/corechatx-velocity-2026.1.7.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -587,7 +587,7 @@ window.COREX_RELEASES = {
           "size": 20913344,
           "digest": "sha256:3a5b311089e59dcf80631e7005bf63deab1a3b8349271ef98b601662c6c09a77",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.2/corechatx-paper-2026.1.6.2.jar",
-          "download_count": 4
+          "download_count": 7
         },
         {
           "name": "corechatx-velocity-2026.1.6.2.jar",
@@ -595,7 +595,7 @@ window.COREX_RELEASES = {
           "size": 655002,
           "digest": "sha256:3613b7f0e529a06d7b90778870e8056f1452eb9a0a4c888d459970d107f85b59",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.2/corechatx-velocity-2026.1.6.2.jar",
-          "download_count": 4
+          "download_count": 7
         }
       ]
     },
@@ -614,7 +614,7 @@ window.COREX_RELEASES = {
           "size": 20913336,
           "digest": "sha256:2cd199feb5d8e3606251d7f333bf4b697d70ce91451a99877c298be38ccadbf9",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.1/corechatx-paper-2026.1.6.1.jar",
-          "download_count": 4
+          "download_count": 7
         },
         {
           "name": "corechatx-velocity-2026.1.6.1.jar",
@@ -622,7 +622,7 @@ window.COREX_RELEASES = {
           "size": 655061,
           "digest": "sha256:6b1579e30005633e645041ca285137e7ba73715b1ca2935057d2a1ca0e0fb3e7",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6.1/corechatx-velocity-2026.1.6.1.jar",
-          "download_count": 4
+          "download_count": 7
         }
       ]
     },
@@ -641,7 +641,7 @@ window.COREX_RELEASES = {
           "size": 20902212,
           "digest": "sha256:ec60cdc26a2420496bf2e69c07a15ac1dd93946ba39af826391f4a780ae2311f",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6/corechatx-paper-2026.1.6.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "corechatx-velocity-2026.1.6.jar",
@@ -649,7 +649,7 @@ window.COREX_RELEASES = {
           "size": 655021,
           "digest": "sha256:9a1668955a07e06a7cb9f2c5895928e505ceb39753b830b01e9168ea37e3f3c3",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.6/corechatx-velocity-2026.1.6.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -668,7 +668,7 @@ window.COREX_RELEASES = {
           "size": 20884732,
           "digest": "sha256:4b9a232474816e79a699e35578fae389b5b2e497b7a9f89312927678d885911c",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.5/corechatx-paper-2026.1.5.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "corechatx-velocity-2026.1.5.jar",
@@ -676,7 +676,7 @@ window.COREX_RELEASES = {
           "size": 639396,
           "digest": "sha256:7e94b74cf877868c6fafd7699cb092de5f13023da9a83fbea61bc648312d48e6",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.5/corechatx-velocity-2026.1.5.jar",
-          "download_count": 3
+          "download_count": 6
         }
       ]
     },
@@ -695,7 +695,7 @@ window.COREX_RELEASES = {
           "size": 20881293,
           "digest": "sha256:1728c392a5d4dd06e2299f8931eb47b901b9bfcce40f2d21d603ff66d5c0e669",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.4/corechatx-paper-2026.1.4.jar",
-          "download_count": 3
+          "download_count": 6
         },
         {
           "name": "corechatx-velocity-2026.1.4.jar",
@@ -703,7 +703,7 @@ window.COREX_RELEASES = {
           "size": 639188,
           "digest": "sha256:16c770f5cbfb84aa7a570dec92436f81fa6aa4a0188340af94a43bedbdad409f",
           "browser_download_url": "https://github.com/IceWolf23X/CoreChatX-website/releases/download/v2026.1.4/corechatx-velocity-2026.1.4.jar",
-          "download_count": 4
+          "download_count": 7
         }
       ]
     }
