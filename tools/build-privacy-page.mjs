@@ -41,7 +41,7 @@ export async function buildPrivacyPage(root, { check = false } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(policy.updated) || Number.isNaN(Date.parse(policy.updated + 'T00:00:00Z'))) throw new Error('Invalid notice update date.');
   if (!Array.isArray(policy.sections) || !policy.sections.length || new Set(policy.sections.map(section => section.id)).size !== policy.sections.length) throw new Error('Privacy sections must have unique identifiers.');
   const cacheMinutes = Number.isFinite(site.releases.cacheMinutes) ? Math.max(0, Math.min(1440, site.releases.cacheMinutes)) : 15;
-  const values = { product: site.brand.product, siteUrl: official.href, themeKey: site.theme.storageKey, releaseCacheKey: 'corex.github-releases.v2:' + (site.releases.owner + '/' + site.releases.repository).toLowerCase(), cacheMinutes };
+  const values = { product: site.brand.product, siteUrl: official.href, themeKey: site.theme.storageKey, releaseCacheKey: 'corex.modrinth-releases.v1:' + site.releases.project, cacheMinutes };
   /** Resolve known data tokens and reject incomplete or mistyped placeholders. */
   function text(value) {
     if (typeof value !== 'string') throw new Error('Privacy text must be a string.');
@@ -54,7 +54,7 @@ export async function buildPrivacyPage(root, { check = false } = {}) {
   function storageTable() {
     return '<div class="table-scroll" role="region" aria-label="Functional browser storage" tabindex="0"><table><thead><tr><th>Storage</th><th>Purpose</th><th>Persistence</th></tr></thead><tbody>' +
       '<tr><td><code>' + text(values.themeKey) + '</code><br>Local storage</td><td>Your selected light or dark appearance.</td><td>Until changed or cleared in this browser.</td></tr>' +
-      '<tr><td><code>' + text(values.releaseCacheKey) + '</code><br>Local storage</td><td>Public GitHub release metadata and request retry status.</td><td>Reused for up to ' + cacheMinutes + ' minutes before refresh. The saved record remains until replaced or cleared; it is not automatically deleted at that interval.</td></tr>' +
+      '<tr><td><code>' + text(values.releaseCacheKey) + '</code><br>Local storage</td><td>Public Modrinth release metadata and request retry status.</td><td>Reused for up to ' + cacheMinutes + ' minutes before refresh. The saved record remains until replaced or cleared; it is not automatically deleted at that interval.</td></tr>' +
       '</tbody></table></div>';
   }
   let storageSections = 0;

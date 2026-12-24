@@ -1,6 +1,6 @@
 # SETUP — dallo ZIP al sito CoreX funzionante
 
-> **Repository esistenti:** la WIP è privata e il suo vecchio sito Pages non è pubblico. Le release e i download del tema usano `IceWolf23X/CoreChatX-website`. Per aggiornare il codice si usano commit/push autorizzati separatamente; la guida di prima pubblicazione WIP descrive un pacchetto nuovo e non va usata per ricreare le repository esistenti.
+> **Repository esistenti:** la WIP è privata e il suo vecchio sito Pages non è pubblico. Le release e i download usano Modrinth. Per aggiornare il codice si usano commit/push autorizzati separatamente; la guida di prima pubblicazione WIP descrive un pacchetto nuovo e non va usata per ricreare le repository esistenti.
 
 Questa guida riguarda **l'uso del tema website**, non l'installazione del plugin Minecraft.
 Le pagine del sito rimangono in inglese; questa guida operativa è in italiano.
@@ -21,7 +21,7 @@ La preview usa un fotogramma locale della demo Customization. Sostituisci la sua
 | Voglio cambiare… | File da modificare |
 | --- | --- |
 | Nome, descrizione, logo, favicon, link, palette chiara/scura | `assets/js/data/site-config.js` |
-| Repository e cache delle release, nomi degli allegati JAR | `assets/js/data/site-config.js` → `releases` |
+| Progetto Modrinth e cache delle release | `assets/js/data/site-config.js` → `releases` |
 | Immagini della preview e comportamento della gallery | `assets/js/data/site-config.js` → `assets.heroPreview` |
 | Titoli, pulsanti, schede, FAQ, menu, footer, ordine delle sezioni | `assets/js/data/landing-content.js` |
 | Categorie, hub, titoli, descrizioni, ordine e collegamenti degli articoli wiki | `assets/js/data/docs-content.js` |
@@ -32,7 +32,7 @@ La preview usa un fotogramma locale della demo Customization. Sostituisci la sua
 
 Salva il file e ricarica il browser. Per aggiornare anche l’HTML iniziale del sito pubblico segui la sequenza di generazione nel README. Il generatore della sitemap produce le pagine statiche, incluse quelle degli articoli nuovi. Dopo una modifica a un corpo HTML della wiki esegui il comando del punto 2.1 prima di verificare o pubblicare.
 
-**La rigenerazione necessaria per i config riguarda i file originali** (`.yml`, `.properties`, ecc.): questi vengono impacchettati in un bundle JavaScript per essere disponibili anche offline. Non modificare a mano `assets/js/generated/config-files.js`. Lo snapshot delle release GitHub può essere aggiornato separatamente per la consultazione offline: vedi il punto 11.
+**La rigenerazione necessaria per i config riguarda i file originali** (`.yml`, `.properties`, ecc.): questi vengono impacchettati in un bundle JavaScript per essere disponibili anche offline. Non modificare a mano `assets/js/generated/config-files.js`. Lo snapshot delle release Modrinth può essere aggiornato separatamente per la consultazione offline: vedi il punto 11.
 
 I corpi degli articoli sono file HTML leggibili in `assets/content/docs/`, uno per `article-id`, con ancore stabili. `docs-content.js` conserva metadati e il campo `bodyFile`; `assets/js/generated/docs-bodies.js` è il bundle automatico usato offline e non va modificato a mano. Sono contenuti fidati dell’editor, non una destinazione per HTML fornito dai visitatori.
 
@@ -291,46 +291,11 @@ Percorsi dell'interfaccia e requisiti dei token controllati sulla documentazione
 
 I test inclusi usano Chromium, Playwright e BeautifulSoup per le verifiche browser. Il browser gestito dell'ambiente di preparazione blocca `file://`: i controlli browser sono stati eseguiti caricando gli stessi file nell'harness, non simulando un doppio clic riuscito. Dettagli in `docs/GALLERY_QA.md`.
 
-## 11. Pubblicare release e download da GitHub
+## 11. Pubblicare su Modrinth
 
-I download ora provengono da **GitHub Releases della repository pubblica del website**,
-configurata in `assets/js/data/site-config.js` → `releases`:
+Pubblica le build Paper e Velocity con lo stesso numero di versione su Modrinth. La pagina Releases legge i dati pubblici e mostra un solo changelog quando le note coincidono. I pulsanti aprono le rispettive pagine su Modrinth. Non occorre una chiave API.
 
-```js
-owner: 'IceWolf23X',
-repository: 'CoreChatX-website'
-```
-
-1. Nella repository website apri **Releases → Draft a new release**.
-2. Imposta un tag come `v2026.3.2`, titolo e descrizione Markdown.
-3. Allega **`papermc.jar`** e/o **`velocity.jar`** (sono supportati anche nomi versionati).
-4. Per una build sperimentale attiva **Set as a pre-release**.
-5. Pubblica: `#/releases` legge l'API automaticamente. **Refresh** aggiorna subito;
-   senza refresh la cache dei visitatori dura normalmente 15 minuti.
-
-**Non devi più creare cartelle `release/`, committare JAR o riscrivere i changelog nei JS.**
-Il file salvato dal visitatore arriva direttamente da GitHub. Le bozze e le release
-senza JAR riconoscibili non vengono mostrate; una sola piattaforma produce un solo pulsante.
-Il checksum compare solo se fornito da GitHub, senza valori inventati.
-
-Per aggiornare i metadati inclusi nello ZIP offline:
-
-```powershell
-node tools/build-releases.mjs .
-node tests/validate-theme.mjs
-node --test
-```
-
-Questa operazione richiede Node.js 22+ e Internet, ma **non serve per l'aggiornamento live**.
-Lo script e il workflow `.github/workflows/build-releases.yml` aggiornano soltanto lo
-snapshot `assets/js/generated/releases.js`, mai i JAR. Il workflow può eseguire il refresh
-agli eventi release, giornalmente o manualmente da Actions.
-
-Offline puoi leggere il catalogo salvato; per scaricare i JAR da GitHub serve Internet.
-Non inserire token nei JS: le release devono essere pubbliche.
-
-**Guida completa:** [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md), con pattern degli
-asset, cache, errori, API, snapshot, trigger GitHub, migrazione dal vecchio folder e riuso CoreX.
+Il browser riusa il catalogo per 15 minuti. Refresh avvia un nuovo controllo. Se la risposta è vuota o non disponibile rimane l'ultima copia valida. Il workflow giornaliero aggiorna la copia offline. Per rigenerarla in locale esegui `node tools/build-releases.mjs .`.
 
 ## Privacy and sitemap
 

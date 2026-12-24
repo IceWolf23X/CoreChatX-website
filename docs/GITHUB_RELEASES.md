@@ -1,3 +1,5 @@
+> **Archivio storico.** Questo flusso è stato sostituito da Modrinth. Per la procedura attuale consulta [SETUP.md, sezione 11](../SETUP.md).
+
 # Download e release da GitHub
 
 La sorgente dei download è **`IceWolf23X/CoreChatX-website` → Releases**.

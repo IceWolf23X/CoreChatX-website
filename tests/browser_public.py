@@ -21,7 +21,7 @@ def run(base, media):
                 route.fulfill(path=media/name)
             page.route('https://raw.githubusercontent.com/IceWolf23X/CoreX-Badges/main/gifs/CoreChatX/Loops/1x/*.gif', fixture)
             page.route('https://icewolf23x.github.io/CoreX-Badges/corechatx/*-chart.svg', fixture)
-        page.route('https://api.github.com/**', lambda route: route.abort())
+        page.route('https://api.modrinth.com/**', lambda route: route.abort())
         def visit(path):
             page.goto(base+path,wait_until='domcontentloaded')
             expect(page.locator('h1')).to_have_count(1)

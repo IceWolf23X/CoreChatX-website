@@ -25,19 +25,12 @@ window.COREX_SITE = {
     official: 'https://wiki-corechatx.icewolf23x.dev/'
   },
 
-  // Public releases attached to the WEBSITE repository, not to the private plugin.
-  // No credentials belong here. Change these two fields when reusing the theme.
+  // Public Modrinth project. Version IDs distinguish Paper and Velocity.
   releases: {
-    provider: 'github',
-    owner: 'IceWolf23X',
-    repository: 'CoreChatX-website',
+    project: 'RRLQVs2H',
+    slug: 'corechatx',
     cacheMinutes: 15,
-    requestTimeoutMs: 10000,
-    maxPages: 10, // 100 releases/page; refuses partial catalogs if this is exceeded.
-    assetNames: {
-      paper: ['papermc.jar', 'paper.jar', '*-paper-*.jar', '*-paper.jar'],
-      velocity: ['velocity.jar', '*-velocity-*.jar', '*-velocity.jar']
-    }
+    requestTimeoutMs: 10000
   },
 
   assets: {

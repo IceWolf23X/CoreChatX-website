@@ -117,8 +117,8 @@ export async function publicPages(root,check) {
         '',[['Features','features/']],poster);
     }
   }
-  await add('releases/','Downloads and releases','Download the Paper and Velocity builds, check release notes and find previous versions.',
+  await add('releases/','Downloads and releases','Read the changelog and choose a Paper or Velocity build to download on Modrinth.',
     '<p>Install the Paper build on each backend. For a network, add the Velocity build to your proxy.</p><div class="showcase-links">'+
-    link('https://github.com/'+site.releases.owner+'/'+site.releases.repository+'/releases','GitHub Releases')+doc('guides/installation')+doc('reference/changelog')+'</div>','#/releases');
+    link(site.links.modrinth+'/versions','Versions on Modrinth')+doc('guides/installation')+doc('reference/changelog')+'</div>','#/releases');
   return files;
 }

@@ -78,16 +78,4 @@ Zero/one-image modes never start a rotation timer. Multi-image navigation reuses
 
 ## Release data pipeline
 
-```text
-Public GitHub Releases of the WEBSITE repository
-  -> release body/tag/published_at + uploaded JAR assets
-  -> core/github-releases.js       public paginated API, caching, validation
-  -> core/releases-core.js         safe Markdown and version ordering
-  -> core/releases-renderer.js     #/releases + selected version
-
-Optional: tools/build-releases.mjs -> generated/releases.js (offline public metadata)
-```
-
-The browser client is lazy: landing and wiki do not call the release API. It never sends credentials or downloads JAR bytes. A complete successful response replaces the catalog, including deletion/empty states; partial/error responses retain and label the last complete data. Raw public fields are cached rather than pre-rendered HTML. All changelogs are escaped/re-rendered on use.
-
-Repository identity namespaces cache and snapshot data. URLs are limited to assets in the configured public repository. Missing SHA-256 is represented as missing, not invented. Filename patterns choose Paper/Velocity JARs in priority order and omit ambiguous matches. Details, operations and known limits are in `GITHUB_RELEASES.md`.
+`core/modrinth-releases.js` reads public Modrinth versions only when Releases opens. It groups listed JAR builds by version number and loader. Each button uses the project slug and the platform version ID. The site never fetches the JAR. The Markdown renderer escapes untrusted notes. The project-specific cache and the offline snapshot store public metadata without binary URLs. A failed or empty refresh keeps the last good catalog. The daily workflow runs `tools/build-releases.mjs` to refresh the bundled copy.

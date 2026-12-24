@@ -8,7 +8,7 @@ The 19 published plugin defaults are verified against the local `2026.3.4` worki
 
 The documentation targets **CoreChatX 2026.3.4**. The complete installation, advancement and storage-migration guides are bundled in the wiki, alongside the release changelog. Previous public `.html` URLs redirect to their corresponding wiki articles and sections.
 
-The download catalog reads the actual public GitHub Releases from `IceWolf23X/CoreChatX-website`, including their published metadata and assets. The release catalog is independent of the private plugin source and uses public metadata without browser credentials.
+The release catalog reads public Modrinth versions and changelogs. Each platform button opens its own Modrinth version page.
 
 ## CoreChatX website theme
 
@@ -24,7 +24,7 @@ The shipped site has **no backend**. Open `index.html` directly. Landing copy, w
 
 | File | Purpose |
 | --- | --- |
-| `assets/js/data/site-config.js` | Product name, logo/favicon paths, external links, hero gallery images/settings, public GitHub release repository and light/dark theme colors. |
+| `assets/js/data/site-config.js` | Product name, logo/favicon paths, external links, hero gallery images/settings, Modrinth project and light/dark theme colors. |
 | `assets/js/data/landing-content.js` | Landing navigation and every landing section, including order, cards, FAQ and footer. |
 | `assets/js/data/docs-content.js` | Wiki groups, hubs, article metadata, order and `bodyFile` references. |
 | `assets/content/docs/<article-id>.html` | One readable HTML source for each article body, with stable anchors. |
@@ -99,7 +99,7 @@ For push-triggered cross-repository synchronization, see `docs/GITHUB_SYNC.md` a
 
 ## Offline behavior
 
-The offline root index uses local gallery assets, wiki articles and configuration snapshots. Hosted charts and user-initiated GIF playback need Internet access. Opening the Releases page lazily requests public GitHub metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
+The offline root index uses local gallery assets, wiki articles and configuration snapshots. Hosted charts and user-initiated GIF playback need Internet access. Opening the Releases page lazily requests public Modrinth metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
 
 ## Validation
 
@@ -109,7 +109,7 @@ Run:
 node tests/validate-theme.mjs
 node --test
 node tests/browser_docs_content.cjs
-python tests/browser_github_releases.py
+python tests/browser_modrinth_releases.py
 python tests/browser_gallery.py
 python tests/browser_smoke.py --embedded
 python tests/browser_preview_hover.py --embedded
@@ -120,13 +120,11 @@ python tests/browser_ultrawide.py --embedded
 
 The Python browser harnesses cover mobile, ordinary desktop and ultrawide layouts through 32:9. Their original managed environment blocked native `file://` navigation, so the `--embedded` mode injects the exact shipped HTML/CSS/JS into a blank page. Landing/wiki/gallery regression tests verify no external requests; release UI tests use deterministic mocked API responses. Live public API access and GitHub Actions execution are separate checks.
 
-## Releases / direct downloads
+## Modrinth releases
 
-Publish a release in **IceWolf23X/CoreChatX-website**, attach `papermc.jar` and/or `velocity.jar`, and put the changelog in its Markdown description. No version folders or per-release JS edits are needed. The page reads the public API, caches metadata for 15 minutes and links directly to GitHub assets. It never downloads JARs merely to render the page.
+Publish listed Paper and Velocity versions with the same version number on Modrinth. The site groups them, displays shared notes once and links each platform to its version ID. Set the project ID and slug in `site-config.js`. No Modrinth token is required.
 
-Edit `releases` in `site-config.js` to change repository, filename patterns or cache settings. Run `node tools/build-releases.mjs .` only to refresh the optional offline snapshot. The matching workflow runs on release events, daily or manually. Errors preserve the prior snapshot; an authoritative empty response removes old entries.
-
-**Full publishing and migration guide: [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md).**
+The browser reuses a valid catalog for 15 minutes. Refresh checks immediately. A failed or empty response keeps the last valid data. Run `node tools/build-releases.mjs .` to update the offline copy, also refreshed daily by GitHub Actions.
 
 ## Privacy and sitemap
 

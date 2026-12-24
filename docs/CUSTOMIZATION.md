@@ -110,6 +110,6 @@ Layout, typography, component geometry and breakpoints remain CSS concerns in `a
 
 See `docs/GITHUB_SYNC.md`.
 
-## 7. Public GitHub Releases
+## 7. Modrinth releases
 
-`site-config.js` → `releases` controls `owner`, `repository`, filename patterns, cache TTL, request timeout and pagination limit. `ui-text.js` → `releases` controls every label/status message. The release description on GitHub is the changelog. Do not edit `assets/js/generated/releases.js` by hand; regenerate it only when refreshing the optional offline snapshot. See [GITHUB_RELEASES.md](GITHUB_RELEASES.md) for publishing and migration.
+Set the Modrinth project ID, slug, cache lifetime and timeout in `site-config.js` under `releases`. Keep `links.modrinth` aligned with the slug. Edit labels in `ui-text.js`. Publish changelogs on Modrinth and run `node tools/build-releases.mjs .` to refresh the offline catalog.

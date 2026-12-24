@@ -50,12 +50,12 @@ test('static notice includes controller, real keys, canonical and clear persiste
   assert.ok(html.includes('mailto:' + policy.controller.email));
   assert.ok(html.includes('<!--email_off--><a href="mailto:' + policy.controller.email + '">'), 'Public privacy contact must remain readable when provider email obfuscation is enabled');
   assert.ok(html.includes(site.theme.storageKey));
-  assert.ok(html.includes('corex.github-releases.v2:' + (site.releases.owner + '/' + site.releases.repository).toLowerCase()));
+  assert.ok(html.includes('corex.modrinth-releases.v1:' + site.releases.project));
   assert.match(html, /not automatically deleted/);
   assert.match(html, /Until changed or cleared/);
   assert.ok(html.includes(new URL('privacy.html', (site.previewUrl || site.links.official)).href));
   assert.match(html, /<main[^>]+id="privacy-main"/);
-  assert.doesNotMatch(html, /\{\{|fetch\(|github-releases\.js|<script[^>]+src="https:/);
+  assert.doesNotMatch(html, /\{\{|fetch\(|modrinth-releases\.js|<script[^>]+src="https:/);
   await buildPrivacyPage(dir, { check: true });
 });
 

@@ -1,18 +1,18 @@
-/* The existing release page, with a lazily loaded public GitHub data source. */
+/* The existing release page, with a lazily loaded public Modrinth data source. */
 (function () {
   'use strict';
   var site = window.COREX_SITE, ui = window.COREX_UI.releases, U = window.CCX_UTILS, E = U.escapeHTML;
-  var provider = window.COREX_GITHUB_RELEASES, client = null;
+  var provider = window.COREX_MODRINTH_RELEASES, client = null;
   function icon(name) {return window.COREX_RENDERER.icon(name);}
   function formatBytes(n) {if (!Number.isFinite(n) || n < 1) return '0 B'; var units=['B','KB','MB','GB'], i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),3); return (n/Math.pow(1024,i)).toFixed(i?1:0)+' '+units[i];}
   function label(channel) {return ui[channel] || channel;}
   function date(value) {try {return new Date(value).toLocaleString(site.brand.language || 'en', {dateStyle:'medium',timeStyle:'short'});} catch (_) {return '';}}
-  function githubURL() {try {return provider.repoURL(site.releases);} catch (_) {return '';}}
-  function githubLink() {var url=githubURL(); return url ? '<a class="button small" data-releases-github href="'+E(url)+'" target="_blank" rel="noopener noreferrer">'+icon('github')+E(ui.github)+'</a>' : '';}
+  function modrinthURL() {try {return provider.projectURL(site.releases);} catch (_) {return '';}}
+  function modrinthLink() {var url=modrinthURL(); return url ? '<a class="button small" data-releases-modrinth href="'+E(url)+'" target="_blank" rel="noopener noreferrer">'+icon('external')+E(ui.modrinthFallback)+'</a>' : '';}
   function fileCard(file, platform, button) {
     if (!file || !file.exists) return '';
-    var checksum = file.sha256 ? '<button class="checksum-button" type="button" data-copy-checksum="'+E(file.sha256)+'" title="'+E(ui.copyChecksum)+'">'+icon('copy')+'<span>'+E(ui.checksum)+'</span></button>' : '';
-    return '<article class="release-file"><div class="release-file-icon">'+icon(platform===ui.paper?'server':'network')+'</div><div class="release-file-copy"><span>'+E(platform)+'</span><strong title="'+E(file.downloadName)+'">'+E(file.downloadName)+'</strong><small>'+E(ui.size)+': '+E(formatBytes(file.size))+'</small></div><div class="release-file-actions">'+checksum+'<a class="button primary small" href="'+E(file.path)+'" rel="noreferrer">'+E(button)+icon('download')+'</a></div>'+(file.sha256?'<code class="release-checksum">'+E(file.sha256)+'</code>':'<small class="release-digest-unavailable">'+E(ui.checksumUnavailable)+'</small>')+'</article>';
+    var checksum = file.sha512 ? '<button class="checksum-button" type="button" data-copy-checksum="'+E(file.sha512)+'" title="'+E(ui.copyChecksum)+'">'+icon('copy')+'<span>'+E(ui.checksum)+'</span></button>' : '';
+    return '<article class="release-file"><div class="release-file-icon">'+icon(platform===ui.paper?'server':'network')+'</div><div class="release-file-copy"><span>'+E(platform)+'</span><strong title="'+E(file.downloadName)+'">'+E(file.downloadName)+'</strong><small>'+E(ui.size)+': '+E(formatBytes(file.size))+'</small></div><div class="release-file-actions">'+checksum+'<a class="button primary small" href="'+E(file.path)+'" rel="noopener">'+E(button)+icon('external')+'</a></div>'+(file.sha512?'<code class="release-checksum">'+E(file.sha512)+'</code>':'<small class="release-digest-unavailable">'+E(ui.checksumUnavailable)+'</small>')+'</article>';
   }
   function list(records, selected, recommended) {
     return '<aside class="release-list" aria-label="'+E(ui.releasedBuilds)+'"><p class="release-list-title">'+E(ui.releasedBuilds)+'</p>'+records.map(function (r) {
@@ -22,9 +22,9 @@
   function statusBar(state) {
     var message=state.status==='loading'?ui.refreshing:state.source==='live'?ui.sourceLive:state.source==='cache'?ui.sourceCache:ui.sourceSnapshot;
     if (state.error) {
-      message=state.error.kind==='rateLimit'?ui.rateLimit:state.error.kind==='notFound'?ui.repositoryError:state.error.kind==='pagination'?ui.paginationError:state.releases.length?ui.networkError:ui.emptyError;
+      message=state.error.kind==='rateLimit'?ui.rateLimit:state.error.kind==='notFound'?ui.repositoryError:state.releases.length?ui.networkError:ui.emptyError;
     }
-    return '<div class="release-status" data-status="'+E(state.status)+'"><div role="status" aria-live="polite"><p>'+E(message)+'</p>'+(state.updatedAt?'<small>'+E(ui.updated)+': '+E(date(state.updatedAt))+'</small>':'')+(state.error&&state.retryAt>Date.now()?'<small>'+E(ui.retryAfter)+': '+E(date(state.retryAt))+'</small>':'')+'</div><div class="release-status-actions"><button class="button small" type="button" data-releases-refresh'+(state.status==='loading'?' disabled':'')+'>'+E(ui.refresh)+'</button>'+githubLink()+'</div></div>';
+    return '<div class="release-status" data-status="'+E(state.status)+'"><div role="status" aria-live="polite"><p>'+E(message)+'</p>'+(state.updatedAt?'<small>'+E(ui.updated)+': '+E(date(state.updatedAt))+'</small>':'')+(state.error&&state.retryAt>Date.now()?'<small>'+E(ui.retryAfter)+': '+E(date(state.retryAt))+'</small>':'')+'</div><div class="release-status-actions"><button class="button small" type="button" data-releases-refresh'+(state.status==='loading'?' disabled':'')+'>'+E(ui.refresh)+'</button>'+modrinthLink()+'</div></div>';
   }
   function empty(title,text,home) {
     return '<section class="release-empty"><div>'+icon('box')+'</div><h2>'+E(title)+'</h2><p>'+E(text)+'</p>'+(home?'<a class="button" href="#/releases">'+E(ui.backToReleases)+'</a>':site.links.modrinth?'<a class="button" href="'+E(site.links.modrinth)+'" target="_blank" rel="noopener noreferrer">'+E(ui.modrinthFallback)+icon('external')+'</a>':'')+'</section>';

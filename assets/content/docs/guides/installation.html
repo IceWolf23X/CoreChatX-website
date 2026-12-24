@@ -4,7 +4,7 @@
 <h2>Install CoreChatX on one server or a Velocity network.</h2>
 <p>Choose the setup that matches your server, place the correct jar files, generate the default configuration, and test the features you enable.</p>
 <div>
-<a href="https://modrinth.com/plugin/corechatx/versions" rel="noopener noreferrer" target="_blank">Download CoreChatX</a>
+<a href="#/releases">Download CoreChatX</a>
 <a href="#/docs/instructions">Open configuration reference</a>
 </div>
 </div>
@@ -218,7 +218,7 @@ player-directory.tab-entries=true</code></pre></div></div>
 <h3>To 2026.3.4</h3>
 <ol>
 <li>Stop the affected servers; on a network, stop Paper backends before Velocity so final saves can finish. Back up every file and subfolder in the CoreChatX plugin folders, complete Minecraft worlds, and MySQL when used.</li>
-<li>Obtain the matching Paper and Velocity <code>2026.3.4</code> JARs from the release package. The <a href="#/releases">public download catalog</a> and <a href="https://modrinth.com/plugin/corechatx/versions">Modrinth versions</a> list published releases; use the 2026.3.4 entry when it is available.</li>
+<li>Obtain the matching Paper and Velocity <code>2026.3.4</code> JARs from the release package. On Modrinth, select <a href="https://modrinth.com/plugin/corechatx/version/CdDyK5du">Paper 2026.3.4</a> or <a href="https://modrinth.com/plugin/corechatx/version/ve0hivC3">Velocity 2026.3.4</a>.</li>
 <li>Replace the CoreChatX JAR on Velocity and each participating Paper backend with the matching 2026.3.4 JAR. Keep only one CoreChatX JAR per server and leave configuration, runtime files, database and journals intact.</li>
 <li>Before boot, make every Paper <code>deployment.server-id</code> match its Velocity backend name and, for multiple groups, map every participating backend in <code>backend-groups.*</code>.</li>
 <li>Review Telegram inbound routes. Unmapped chats/topics are now denied by default; add explicit routes or deliberately set <code>telegram.inbound.allow-unmapped-chats: true</code> to retain the previous fallback.</li>
