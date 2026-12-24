@@ -22,7 +22,9 @@ A fresh-browser review on 8 October 2026 of all six production websites (home, t
 
 ## Canonical inventory
 
-`assets/content/seo.json` lists real maintained pages. The builders derive absolute HTTPS addresses from `links.official`, produce UTF-8 `sitemap.xml` and maintain its reference in `robots.txt`, preserving unrelated crawler directives. The inventory includes the home page, `reference.html` and `privacy.html`. Existing compatibility pages remain available but are not listed as canonical pages. Hash-routed wiki/Release views and article fragments are not separate sitemap entries. The complete reference contains the documentation. No `lastmod` is fabricated from build time.
+The sitemap builder reads root entries from `assets/content/seo.json` and expands the documentation catalog and the feature collection in `landing-content.js`. The indexable inventory includes the home and privacy pages, both documentation hubs, every article, the feature directory, its demonstrations and the release catalog. The combined reference is available for printing with `noindex,follow` to avoid duplicating articles. Legacy redirects, hash selections and source fragments are excluded. URLs use `links.official`. No artificial modification dates are emitted.
+
+The hosted homepage requests the two bStats SVGs from GitHub Pages as they approach the viewport. Each feature uses a local lossless WebP frame. Playing a demo contacts GitHub for its original GIF, including when reduced motion is enabled by explicit user choice. No chart or animation requests are needed for offline documentation.
 
 `prepare-pages.mjs` rejects stale notice/sitemap outputs before replacing an existing artifact. The optional Pages workflow rebuilds both; repository-root publication also requires committing regenerated output. A sitemap supports discovery but does not guarantee search indexing. No submission to Search Console or IndexNow is performed by these tools.
 
@@ -45,3 +47,7 @@ The home and full reference have product-specific titles, descriptions and one c
 References: [Google title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [snippet descriptions](https://developers.google.com/search/docs/appearance/snippet) and [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). Search engines can choose their own displayed title or snippet. No ranking or indexing guarantee is made.
 
 The public privacy-contact anchor is surrounded by Cloudflare `email_off` comments. Production verification found automatic provider email obfuscation on the notice; this narrow documented exclusion keeps the explicitly public contact readable and clickable without JavaScript. It does not change account/zone settings or other addresses. See [Cloudflare email-obfuscation exceptions](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/).
+
+## Preview publishing
+
+Only the WIP checkout sets `previewUrl` in the site configuration. The generators use it for self-referencing links, social cards and the sitemap inventory and emit `noindex,follow` on preview pages. Never submit the preview inventory to search engines. For production, omit `previewUrl` and regenerate all outputs. Check that the home, article, feature and download pages have no indexing restriction. The combined reference and compatibility redirects retain their own exclusion.

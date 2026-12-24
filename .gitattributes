@@ -17,3 +17,8 @@
 /robots.txt text eol=lf
 /assets/content/privacy.json text eol=lf
 /assets/content/seo.json text eol=lf
+/index.html text eol=lf
+/reference.html text eol=lf
+/docs/**/index.html text eol=lf
+/features/**/index.html text eol=lf
+/releases/index.html text eol=lf

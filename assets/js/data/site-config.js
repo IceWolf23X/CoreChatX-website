@@ -42,11 +42,11 @@ window.COREX_SITE = {
 
   assets: {
     heroPreview: {
-      /* Use the plugin logo temporarily; replace it with actual screenshots when available.
+      /* The first slide is a local frame from the customization demo.
        * 0 valid images = placeholder; 1 = static image; 2+ = automatic gallery.
        * The commented paths below are examples, not bundled screenshot files. */
       images: [
-        { src: 'assets/img/corechatx-logo.png', alt: 'CoreChatX plugin logo' },
+        { src: 'assets/img/demos/01-customization.webp', alt: 'A Minecraft chat hover card shows a player profile and a private message shortcut' },
         // { src: 'assets/img/chat-01.webp', alt: 'Public chat', caption: 'Public chat with mentions.' },
         // { src: 'assets/img/chat-02.webp', alt: 'Item preview', caption: 'Share a saved item preview.' }
       ],

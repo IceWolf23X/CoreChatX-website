@@ -33,7 +33,18 @@ The shipped site has **no backend**. Open `index.html` directly. Landing copy, w
 | `assets/js/legacy-routes.js` | Previous production page and bookmark routes; root compatibility HTML files load this map and open the corresponding wiki article. |
 | `assets/img/` | Image assets. Add the files here (or elsewhere) and point to them from the JS data files. |
 
-`index.html` is intentionally only a shell. It should not contain product copy.
+The hosted homepage, documentation, release catalog and feature pages have initial HTML. Edit the catalog and data files, then regenerate the site. Keep the generated HTML under `docs/`, `features/`, `releases/` and the root alongside the sources for branch-based Pages.
+
+```sh
+node tools/build-docs-bundle.mjs .
+node tools/build-page-meta.mjs .
+node tools/build-privacy-page.mjs .
+node tools/build-sitemap.mjs .
+node tools/prepare-pages.mjs .
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
+
+With the server running, use `python tests/browser_public.py http://127.0.0.1:8000` for direct URLs and live demonstration assets. For offline media tests, pass `--media DIR` with the eight original GIFs and the two chart SVGs named `paper.svg` and `velocity.svg`. The release test forces the bundled fallback. See [the SEO guide](docs/PRIVACY_AND_SEO.md) for indexing and privacy details.
 
 The wiki and `reference.html` load the catalog and docs bundle before rendering. Article tools offer Copy, Print and the full HTML reference; configuration examples keep their own raw YAML/properties downloads. To edit an article, change its HTML source, rebuild the docs bundle, and validate its internal links before publishing. Metadata, groups, hubs and order remain in `docs-content.js`.
 
@@ -88,7 +99,7 @@ For push-triggered cross-repository synchronization, see `docs/GITHUB_SYNC.md` a
 
 ## Offline behavior
 
-Landing, wiki, local gallery assets and configuration snapshots are self-contained. Opening the Releases page lazily requests public GitHub metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
+The offline root index uses local gallery assets, wiki articles and configuration snapshots. Hosted charts and user-initiated GIF playback need Internet access. Opening the Releases page lazily requests public GitHub metadata and caches it; offline it uses saved metadata or the bundled snapshot. Downloading remote JAR assets always requires Internet. No release API requests are made just to view the landing or wiki.
 
 ## Validation
 

@@ -14,7 +14,7 @@ Le pagine del sito rimangono in inglese; questa guida operativa è in italiano.
 
 Per consultare il sito o modificare testi/immagini non servono Node.js, Python, npm, un server o una compilazione. I file JavaScript sono normali script locali, non moduli che devono essere caricati con `fetch()`.
 
-La preview usa temporaneamente il **logo del plugin** come immagine fissa. Sostituisci la sua voce in `images` con i tuoi screenshot seguendo il punto 3.
+La preview usa un fotogramma locale della demo Customization. Sostituisci la sua voce in `images` con i tuoi screenshot seguendo il punto 3.
 
 ## 2. Dove si modifica ogni cosa
 
@@ -30,7 +30,7 @@ La preview usa temporaneamente il **logo del plugin** come immagine fissa. Sosti
 | Etichette di ricerca, navigazione, copia, controlli della gallery | `assets/js/data/ui-text.js` |
 | Quali default vengono pubblicati dalla repository privata | `tools/config-sync-map.mjs` |
 
-Salva il file e ricarica il browser. Le modifiche a home, identità e interfaccia non richiedono una build. Dopo una modifica a un corpo HTML della wiki esegui il comando del punto 2.1 prima di verificare o pubblicare.
+Salva il file e ricarica il browser. Per aggiornare anche l’HTML iniziale del sito pubblico segui la sequenza di generazione nel README. Il generatore della sitemap produce le pagine statiche, incluse quelle degli articoli nuovi. Dopo una modifica a un corpo HTML della wiki esegui il comando del punto 2.1 prima di verificare o pubblicare.
 
 **La rigenerazione necessaria per i config riguarda i file originali** (`.yml`, `.properties`, ecc.): questi vengono impacchettati in un bundle JavaScript per essere disponibili anche offline. Non modificare a mano `assets/js/generated/config-files.js`. Lo snapshot delle release GitHub può essere aggiornato separatamente per la consultazione offline: vedi il punto 11.
 
@@ -46,6 +46,7 @@ I corpi degli articoli sono file HTML leggibili in `assets/content/docs/`, uno p
 ```bash
 node tools/build-docs-bundle.mjs .
 node tools/build-docs-bundle.mjs . --check
+node tools/build-sitemap.mjs .
 node tests/validate-theme.mjs
 ```
 
