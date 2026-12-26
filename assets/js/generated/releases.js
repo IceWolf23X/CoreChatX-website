@@ -3,8 +3,52 @@ window.COREX_RELEASES = {
   "schemaVersion": 1,
   "provider": "modrinth",
   "project": "RRLQVs2H",
-  "generatedAt": "2026-12-24T10:25:50.357Z",
+  "generatedAt": "2026-12-26T09:56:58.488Z",
   "releases": [
+    {
+      "id": "Qx5jDnd8",
+      "project_id": "RRLQVs2H",
+      "status": "listed",
+      "version_number": "2026.3.6",
+      "name": "CoreChatX 2026.3.6",
+      "version_type": "release",
+      "date_published": "2026-12-25T13:38:07.159683Z",
+      "loaders": [
+        "velocity"
+      ],
+      "changelog": "# CoreChatX 2026.3.6\n\n## Added\n- Discord item and inventory previews now render custom resource-pack models, including Minecraft `26.4` item definitions, component-based variants, layered models and pack overlays.\n- Discord `[item]` images can show Paper's visible tooltip with styled text, custom fonts, sprites and bundle contents. Player heads can use the skin from the captured profile.\n\n## Fixed\n- On standalone Paper servers, `/msg` now reports a missing player instead of a proxy error. The last valid `/reply` target is preserved.\n- Fixed a startup failure on Paper `1.21.1` when loading notification sounds. Namespaced sound keys and legacy names are accepted.\n- Fixed advancement restoration after backend transfers on older Paper builds, including clearing stale progress when the restored view is empty.\n- Discord preview images and menus now use the item's effective name, preserve the captured hotbar selection and respect hidden tooltip components.\n- Velocity keeps delayed Discord images associated with the original chat message across server switches. Discord routing and event formatting now work consistently across system languages.\n- Standalone YAML storage now redeems a Discord link code and saves the account link in one operation, preventing competing requests from reusing the same code.\n\n## Configuration\n- In `chatitems.yml`, `discord-images.render.native-tooltip` defaults to `true` for the stock item template. Set it to `false` for classic placeholders. Custom titles and description lists keep their configured layout.\n- In `config.yml`, `deployment.proxy-peer-allowlist` optionally restricts inbound proxy messages to exact numeric proxy IPs. The default `[]` preserves existing routing. An invalid entry blocks all inbound proxy messages.\n\n## Permissions\n- Paper checks `corechatx.command.mute` and `corechatx.command.unmute` when exposing `/mute` and `/unmute`. Player tab completion for these commands and local mentions respect player visibility. The Paper Discord player list excludes players hidden by `PremiumVanish`.\n\n## Safety\n- With `account-linking.require-linked-to-play` enabled in `velocity-discord.yml`, Velocity denies backend entry when the required account check is unavailable.\n- Paper rejects proxy messages sent in the wrong direction. Velocity rejects player data requests with mismatched account IDs and limits concurrent connections and read times on the advancement endpoint.\n",
+      "files": [
+        {
+          "filename": "CoreChatX-Velocity-2026.3.6.jar",
+          "size": 3788813,
+          "hashes": {
+            "sha512": "c75ab0cc95a0414a7fe792da5bdfb5b69cd0fb5a01eb11f69b8c8138f5a6f1bf274a6dd7e5dd462bf3de4d4d471f034a76db61918623eb11887b37a955aa08a0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uxTiZCJ2",
+      "project_id": "RRLQVs2H",
+      "status": "listed",
+      "version_number": "2026.3.6",
+      "name": "CoreChatX 2026.3.6",
+      "version_type": "release",
+      "date_published": "2026-12-25T13:37:53.173828Z",
+      "loaders": [
+        "paper"
+      ],
+      "changelog": "# CoreChatX 2026.3.6\n\n## Added\n- Discord item and inventory previews now render custom resource-pack models, including Minecraft `26.4` item definitions, component-based variants, layered models and pack overlays.\n- Discord `[item]` images can show Paper's visible tooltip with styled text, custom fonts, sprites and bundle contents. Player heads can use the skin from the captured profile.\n\n## Fixed\n- On standalone Paper servers, `/msg` now reports a missing player instead of a proxy error. The last valid `/reply` target is preserved.\n- Fixed a startup failure on Paper `1.21.1` when loading notification sounds. Namespaced sound keys and legacy names are accepted.\n- Fixed advancement restoration after backend transfers on older Paper builds, including clearing stale progress when the restored view is empty.\n- Discord preview images and menus now use the item's effective name, preserve the captured hotbar selection and respect hidden tooltip components.\n- Velocity keeps delayed Discord images associated with the original chat message across server switches. Discord routing and event formatting now work consistently across system languages.\n- Standalone YAML storage now redeems a Discord link code and saves the account link in one operation, preventing competing requests from reusing the same code.\n\n## Configuration\n- In `chatitems.yml`, `discord-images.render.native-tooltip` defaults to `true` for the stock item template. Set it to `false` for classic placeholders. Custom titles and description lists keep their configured layout.\n- In `config.yml`, `deployment.proxy-peer-allowlist` optionally restricts inbound proxy messages to exact numeric proxy IPs. The default `[]` preserves existing routing. An invalid entry blocks all inbound proxy messages.\n\n## Permissions\n- Paper checks `corechatx.command.mute` and `corechatx.command.unmute` when exposing `/mute` and `/unmute`. Player tab completion for these commands and local mentions respect player visibility. The Paper Discord player list excludes players hidden by `PremiumVanish`.\n\n## Safety\n- With `account-linking.require-linked-to-play` enabled in `velocity-discord.yml`, Velocity denies backend entry when the required account check is unavailable.\n- Paper rejects proxy messages sent in the wrong direction. Velocity rejects player data requests with mismatched account IDs and limits concurrent connections and read times on the advancement endpoint.\n",
+      "files": [
+        {
+          "filename": "CoreChatX-Paper-2026.3.6.jar",
+          "size": 4677766,
+          "hashes": {
+            "sha512": "820ef64072cb352eb6992e658728c4767f547194c7808c400a920bfdeaf173bc7ce6d4d8445e0a26aea0c7c92bf58a4554f1a067db3aac5cb502c5b8cbcbf652"
+          }
+        }
+      ]
+    },
     {
       "id": "2T5NWzMy",
       "project_id": "RRLQVs2H",
